@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>世界史暗記トレーニング</title>
+<meta name="theme-color" content="#312e81">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="世界史暗記">
+<meta name="description" content="近現代中心・思い出して答える世界史フラッシュカード(間隔反復つき)">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEAElEQVR42u3dSY7bMBAFUJ4oQI7Y+xwyu1whuyTbTA23ONXwgL+0aJn1QNsSRY7Pn95E/pmhCwQOgUPgEDgEDoFD4BA4BA6BQwQOgUPgEDgEDoFD4BA4BA6BQwQOgUPgEDgEDoFD4BA4BA6BQwSO3/L12w+d0BfH25fvf+QXiP/l7xfDUVzDDI5WVkZbE0tw1FYy2ppYi6OkktGZxQ4clYiMziz24ahBZHRmsRtHdiKjM4szOPISGZ1ZnMSRkchoLuMwjlw+RnMZ53Ek8jF8lbyYhkSGvyTP0sHHaHsNI4gSOC7IOMBiFRE4yrIoTGRUknGRRck7MqOGjJn6zb9sIRE4zt1zf6Vaaw+pdMd/pJaxpEKbjn1MBI4TMo5dIa3qY2SUsbYYB9p50Boc62Vcv7dSyUcyHDv+IJxsMNek5VFDRsC7sgV8jOYy4rfcFEeQKRfxG4fj2mSc+O23wzHfuYlmgiUdPEbSYSPdNMGMg8doLuPkHNJ0PvLhSD3BGI5MMs7PPk/kIyiOkw8KnH804fF7FccRbdjIheOwj9F82LiCI8vgMVIMG/uKdAvHzMfsiyNCkS6+LxyBho2LOB5/2II4Yg4b0XCE8jGaDxt3cQQfPALhiFOe6+/eC0fYYeM6jsiDBxxwhMcRqjYRTgCO+8NGBBzPPj4ccFTHEfkHR14cB3zAAUdsHBerEgRHzG8WOOCAAw444EiGI8g6bvUCh8AhcAgcZFTwYeQgAw444IADDqmCwxVSV0jhgAMOOOCAw0wwM8HggMPsc7PP4YDDE2+eeIPDs7KelYUDDutzWJ/Dyj5W9rEmmDXBrCZoNUHrkFqH1ArGVjC29rm1z+2aYNeEFjjst2K/FTs12anJHm/2eLM7pN0h7StrX1k7Uh/HYUdqe9nvav9WgRLg2F2/+I13xBHER/CWL1bnMo4IPiI3e7c093Gs8vG4licbTCQjH44dPo619tEG4Vjv46M1ONBORhmBcHzUx8JibG3h2QgUpCKBcOzw8UphNh2bXUY4HA98vFihd4q09pDJnyyhalEBx+vV+mfZ5l+28J8OHFt8PKjfpjw+/2iFiIhjxsddIjOnHbAKQXGkI1KMRQIckz7OEJk8w8idHx3HvI9NSpacVfCeT4BjlY9JK8vPIX6358CxicitRxOydHgmHJt8HMaRqLeT4Tj8FdNZRkocy4mcwZGxk7PiOPNHpi2LCjh2Xwtpy6IOjn13ZNqyqIZjxx3/tixq4rg1qb1kH5bFMbn+aaj1QOG4ZuVDOFr1VTsc7+fAlotwCBwCh8AhAofAIXAIHAKHwCFwCBwCh8AhAofAIXAIHAKHwCFwCBwCh8AhcOgFgUPgEDgEDoFD4JBM+QmdBw3H0F04lAAAAABJRU5ErkJggg==">
+<style>
+  :root {
+    --indigo: #4f46e5;
+    --indigo-dark: #312e81;
+    --green: #059669;
+    --red: #e11d48;
+    --amber: #f59e0b;
+    --bg: #eef2ff;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.6;
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+  }
+  .screen { display: none; }
+  .screen.active {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 16px);
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  button {
+    font-family: inherit;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:active { transform: scale(0.97); }
+
+  /* ===== ホーム ===== */
+  .banner {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1.5px solid #fcd34d;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-weight: 700;
+    font-size: 1.02rem;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .banner.done { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+  .hero {
+    background: linear-gradient(135deg, #312e81, #4f46e5);
+    color: #fff;
+    border-radius: 20px;
+    padding: 18px 18px 16px;
+    margin-bottom: 12px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 1.15rem; letter-spacing: .02em; }
+  .streak-row { display: flex; align-items: baseline; gap: 8px; }
+  .streak-num { font-size: 3.4rem; font-weight: 800; line-height: 1.05; }
+  .streak-label { font-size: 1rem; opacity: .9; }
+  .level-line { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 1rem; }
+  .level-name { font-weight: 700; font-size: 1.15rem; }
+  .lv-bar { background: rgba(255,255,255,.25); border-radius: 99px; height: 10px; margin-top: 8px; overflow: hidden; }
+  .lv-bar > div { background: #fbbf24; height: 100%; border-radius: 99px; transition: width .4s; }
+  .lv-next { font-size: .85rem; opacity: .85; margin-top: 5px; }
+  .stat-mini { display: flex; gap: 8px; margin-bottom: 12px; }
+  .stat-mini .box {
+    flex: 1; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 10px 6px; text-align: center;
+  }
+  .stat-mini .num { font-size: 1.35rem; font-weight: 800; color: var(--indigo-dark); }
+  .stat-mini .lbl { font-size: .78rem; color: var(--muted); }
+  .section-title { font-size: .95rem; font-weight: 700; color: var(--muted); margin: 4px 0 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .chip {
+    background: var(--card); border: 1.5px solid var(--line); color: var(--muted);
+    border-radius: 99px; padding: 10px 14px; font-size: .95rem; font-weight: 600;
+  }
+  .chip.on { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+  .home-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding-top: 16px; }
+  .btn-big {
+    width: 100%; padding: 20px; font-size: 1.3rem; font-weight: 800;
+    background: var(--indigo); color: #fff;
+    box-shadow: 0 4px 14px rgba(79,70,229,.35);
+  }
+  .btn-resume { background: var(--amber); box-shadow: 0 4px 14px rgba(245,158,11,.35); }
+  .due-note { text-align: center; color: var(--muted); font-size: .9rem; }
+
+  /* ===== 出題画面 ===== */
+  .quiz-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .quiz-head .prog { font-weight: 800; font-size: 1.05rem; color: var(--indigo-dark); }
+  .btn-quit { background: none; color: var(--muted); font-size: .95rem; padding: 8px 10px; }
+  .prog-bar { background: var(--line); height: 8px; border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+  .prog-bar > div { background: var(--indigo); height: 100%; border-radius: 99px; transition: width .3s; }
+  .badges { display: flex; gap: 6px; margin-bottom: 10px; }
+  .badge { font-size: .8rem; font-weight: 700; border-radius: 8px; padding: 4px 10px; }
+  .badge.era { background: #e0e7ff; color: #3730a3; }
+  .badge.type-term { background: #dbeafe; color: #1d4ed8; }
+  .badge.type-year { background: #fce7f3; color: #be185d; }
+  .badge.type-cause { background: #ffedd5; color: #c2410c; }
+  .badge.again { background: #fee2e2; color: #b91c1c; }
+  .q-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    padding: 20px 18px; box-shadow: 0 2px 10px rgba(30,41,59,.06);
+  }
+  .q-text { font-size: 1.35rem; font-weight: 700; line-height: 1.55; margin: 0; }
+  .a-box { margin-top: 16px; border-top: 2px dashed var(--line); padding-top: 14px; }
+  .a-text { font-size: 1.3rem; font-weight: 800; color: var(--indigo-dark); margin: 0; }
+  .a-note { font-size: .95rem; color: var(--muted); margin: 8px 0 0; }
+  .quiz-bottom {
+    margin-top: auto; display: flex; flex-direction: column;
+    justify-content: flex-end; gap: 12px; padding-top: 20px; min-height: 38dvh;
+  }
+  .hint-recall { text-align: center; color: var(--muted); font-size: .95rem; }
+  .btn-reveal {
+    width: 100%; padding: 24px; font-size: 1.35rem; font-weight: 800;
+    background: var(--indigo-dark); color: #fff;
+    box-shadow: 0 4px 14px rgba(49,46,129,.3);
+  }
+  .judge-row { display: flex; gap: 12px; }
+  .judge-row button {
+    flex: 1; padding: 22px 8px; font-size: 1.2rem; font-weight: 800; color: #fff;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .judge-row .mark { font-size: 1.7rem; line-height: 1; }
+  .btn-ok { background: var(--green); box-shadow: 0 4px 14px rgba(5,150,105,.3); }
+  .btn-ng { background: var(--red); box-shadow: 0 4px 14px rgba(225,29,72,.3); }
+
+  /* ===== 結果画面 ===== */
+  .result-title { text-align: center; font-size: 1.4rem; font-weight: 800; margin: 18px 0 4px; }
+  .result-sub { text-align: center; color: var(--muted); margin: 0 0 16px; }
+  .r-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 16px; margin-bottom: 12px;
+  }
+  .r-card h3 { margin: 0 0 8px; font-size: .95rem; color: var(--muted); }
+  .acc-big { font-size: 2.6rem; font-weight: 800; color: var(--indigo-dark); text-align: center; }
+  .acc-compare { text-align: center; font-size: 1.02rem; margin-top: 4px; }
+  .up { color: var(--green); font-weight: 700; }
+  .down { color: var(--red); font-weight: 700; }
+  .flat { color: var(--muted); font-weight: 700; }
+  .weak-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 1rem; }
+  .weak-item:last-child { border-bottom: none; }
+  .weak-item .pct { font-weight: 800; color: var(--red); }
+
+  /* ===== レベルアップ演出 ===== */
+  #levelup {
+    position: fixed; inset: 0; background: rgba(30,27,75,.86);
+    display: none; align-items: center; justify-content: center; z-index: 50; padding: 24px;
+  }
+  #levelup.show { display: flex; }
+  .lu-card {
+    background: #fff; border-radius: 24px; padding: 34px 28px; text-align: center;
+    max-width: 320px; width: 100%;
+    animation: pop .55s cubic-bezier(.2,1.6,.4,1);
+  }
+  .lu-icon { font-size: 4rem; animation: bounce 1s ease infinite; }
+  .lu-title { font-size: 1.05rem; color: var(--muted); margin: 10px 0 2px; }
+  .lu-name { font-size: 2rem; font-weight: 800; color: var(--indigo-dark); }
+  .lu-close { margin-top: 20px; width: 100%; padding: 16px; font-size: 1.1rem; font-weight: 800; background: var(--indigo); color: #fff; }
+  .sparkle { position: absolute; font-size: 1.6rem; animation: fall 1.6s linear infinite; }
+  @keyframes pop { 0% { transform: scale(.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes fall { 0% { transform: translateY(-10dvh) rotate(0deg); opacity: 1; } 100% { transform: translateY(105dvh) rotate(300deg); opacity: .2; } }
+</style>
+</head>
+<body>
+
+<!-- ============ ホーム ============ -->
+<div id="home" class="screen active">
+  <div id="todayBanner" class="banner">☀️ 今日まだやってないよ!1セッション5分でOK</div>
+
+  <div class="hero">
+    <h1>🌍 世界史暗記トレーニング</h1>
+    <div class="streak-row">
+      <span class="streak-num">🔥<span id="streakNum">0</span></span>
+      <span class="streak-label">日連続</span>
+    </div>
+    <div class="level-line">
+      <span>称号: <span class="level-name" id="levelName">見習い</span> <span id="levelIcon">📜</span></span>
+      <span id="totalCorrect" style="font-size:.9rem; opacity:.85;"></span>
+    </div>
+    <div class="lv-bar"><div id="lvBarFill" style="width:0%"></div></div>
+    <div class="lv-next" id="lvNext"></div>
+  </div>
+
+  <div class="stat-mini">
+    <div class="box"><div class="num" id="stCards">0</div><div class="lbl">習得カード</div></div>
+    <div class="box"><div class="num" id="stDue">0</div><div class="lbl">今日の復習</div></div>
+    <div class="box"><div class="num" id="stTotal">0</div><div class="lbl">累計回答</div></div>
+  </div>
+
+  <div class="section-title">出題範囲(タップで切り替え)</div>
+  <div class="chips" id="eraChips"></div>
+
+  <div class="home-bottom">
+    <div class="due-note" id="dueNote"></div>
+    <button class="btn-big btn-resume" id="btnResume" style="display:none;">▶ 続きから再開する</button>
+    <button class="btn-big" id="btnStart">セッション開始(10問・約5分)</button>
+  </div>
+</div>
+
+<!-- ============ 出題 ============ -->
+<div id="quiz" class="screen">
+  <div class="quiz-head">
+    <span class="prog" id="quizProg">1 / 10</span>
+    <button class="btn-quit" id="btnQuit">中断してホームへ</button>
+  </div>
+  <div class="prog-bar"><div id="quizBarFill" style="width:0%"></div></div>
+  <div class="badges" id="quizBadges"></div>
+  <div class="q-card">
+    <p class="q-text" id="qText"></p>
+    <div class="a-box" id="aBox" style="display:none;">
+      <p class="a-text" id="aText"></p>
+      <p class="a-note" id="aNote"></p>
+    </div>
+  </div>
+  <div class="quiz-bottom">
+    <div id="phaseThink">
+      <p class="hint-recall">🧠 まず頭の中で答えを思い浮かべてから…</p>
+      <button class="btn-reveal" id="btnReveal">答えを見る</button>
+    </div>
+    <div id="phaseJudge" style="display:none;">
+      <p class="hint-recall">思い浮かべた答えは合ってた?(正直に!)</p>
+      <div class="judge-row">
+        <button class="btn-ng" id="btnNg"><span class="mark">✕</span>できなかった</button>
+        <button class="btn-ok" id="btnOk"><span class="mark">◯</span>できた</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 結果 ============ -->
+<div id="result" class="screen">
+  <p class="result-title">🎉 セッション完了!</p>
+  <p class="result-sub" id="resultSub"></p>
+
+  <div class="r-card">
+    <h3>今日の正答率</h3>
+    <div class="acc-big" id="accToday">--%</div>
+    <div class="acc-compare" id="accCompare"></div>
+  </div>
+
+  <div class="r-card">
+    <h3>苦手な時代トップ3(正答率が低い順)</h3>
+    <div id="weakList"></div>
+  </div>
+
+  <div class="home-bottom">
+    <button class="btn-big" id="btnAgain">もう1セッションやる</button>
+    <button class="btn-big" id="btnHome" style="background:#475569; box-shadow:none;">ホームへ戻る</button>
+  </div>
+</div>
+
+<!-- ============ レベルアップ演出 ============ -->
+<div id="levelup">
+  <div class="lu-card">
+    <div class="lu-icon" id="luIcon">⚔️</div>
+    <div class="lu-title">レベルアップ!新しい称号</div>
+    <div class="lu-name" id="luName">兵卒</div>
+    <button class="lu-close" id="luClose">つづける</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* =====================================================
+   データ: 近現代中心 92問(用語/年号/因果、時代タグつき)
+   type: term=用語, year=年号, cause=因果
+===================================================== */
+const ERAS = {
+  discovery:   '大航海〜宗教改革',
+  absolutism:  '絶対王政〜市民革命',
+  imperialism: '帝国主義',
+  worldwars:   '世界大戦',
+  postwar:     '戦後'
+};
+const CARDS = [
+  // ---- 大航海〜宗教改革 ----
+  {id:1,  era:'discovery', type:'term',  q:'1492年に大西洋を横断し、カリブ海の島(サンサルバドル島)に到達した人物は?', a:'コロンブス', n:'スペイン女王イサベルの援助を受けた'},
+  {id:2,  era:'discovery', type:'year',  q:'ルターが「九十五カ条の論題」を発表した年は?', a:'1517年', n:'宗教改革の始まり。「以後いいナフダ」贖宥状批判'},
+  {id:3,  era:'discovery', type:'term',  q:'1494年にスペインとポルトガルが海外領土の境界線を定めた条約は?', a:'トルデシリャス条約', n:'教皇子午線を西へ移動して再設定'},
+  {id:4,  era:'discovery', type:'cause', q:'ルターの宗教改革が始まった直接のきっかけを一言で?', a:'教皇レオ10世による贖宥状(免罪符)の販売', n:'サン=ピエトロ大聖堂の改築費集めが目的だった'},
+  {id:5,  era:'discovery', type:'term',  q:'予定説を唱え、ジュネーヴで宗教改革を行った人物は?', a:'カルヴァン', n:'商工業者に広まり資本主義の精神につながった(ヴェーバー)'},
+  {id:6,  era:'discovery', type:'year',  q:'ヴァスコ=ダ=ガマがインドのカリカットに到達した年は?', a:'1498年', n:'喜望峰経由のインド航路開拓'},
+  {id:7,  era:'discovery', type:'term',  q:'1534年に首長法(国王至上法)を出してイギリス国教会を成立させた国王は?', a:'ヘンリ8世', n:'離婚問題をきっかけにローマ教会から分離'},
+  {id:8,  era:'discovery', type:'cause', q:'16世紀ヨーロッパで「価格革命」が起きた主な原因は?', a:'アメリカ大陸産の大量の銀の流入', n:'ポトシ銀山など。物価上昇で固定地代の領主層が没落'},
+  {id:9,  era:'discovery', type:'term',  q:'1571年にスペインなどの連合艦隊がオスマン帝国海軍を破った海戦は?', a:'レパントの海戦', n:'フェリペ2世時代のスペイン'},
+  {id:10, era:'discovery', type:'year',  q:'マゼラン一行が史上初の世界周航を達成した年は?', a:'1522年', n:'マゼラン自身は1521年フィリピンで戦死'},
+  {id:11, era:'discovery', type:'term',  q:'対抗宗教改革の中心となり、ザビエルらが海外布教を進めた修道会は?', a:'イエズス会', n:'イグナティウス=ロヨラらが1534年に結成'},
+  {id:12, era:'discovery', type:'cause', q:'スペイン・ポルトガルが新航路の開拓を進めた経済的な動機は?', a:'香辛料などアジアの富を直接手に入れるため', n:'オスマン帝国・イタリア商人経由の中継貿易を避けたかった'},
+  {id:13, era:'discovery', type:'term',  q:'アステカ王国を征服したスペインのコンキスタドール(征服者)は?', a:'コルテス', n:'インカ帝国を征服したのはピサロ'},
+  {id:14, era:'discovery', type:'year',  q:'ルター派の信仰が諸侯単位で公認された「アウクスブルクの和議」の年は?', a:'1555年', n:'「領主の宗教がその領地に行われる」。カルヴァン派は対象外'},
+
+  // ---- 絶対王政〜市民革命 ----
+  {id:15, era:'absolutism', type:'term',  q:'「朕は国家なり」と称され、ヴェルサイユ宮殿を造営したフランス国王は?', a:'ルイ14世', n:'財務総監コルベールが重商主義政策を推進'},
+  {id:16, era:'absolutism', type:'year',  q:'イギリスで名誉革命が起きた年は?', a:'1688年', n:'ジェームズ2世追放、ウィリアム3世とメアリ2世を迎える'},
+  {id:17, era:'absolutism', type:'cause', q:'ピューリタン革命が起きた原因を一言で?', a:'チャールズ1世の専制政治(議会無視・課税強行)への議会派の反発', n:'クロムウェルが指導し1649年に国王を処刑'},
+  {id:18, era:'absolutism', type:'term',  q:'1648年に三十年戦争を終結させ、主権国家体制を確立した条約は?', a:'ウェストファリア条約', n:'神聖ローマ帝国は有名無実化、カルヴァン派も公認'},
+  {id:19, era:'absolutism', type:'year',  q:'アメリカ独立宣言が発表された年は?', a:'1776年', n:'起草の中心はジェファソン。「いななむ」独立宣言'},
+  {id:20, era:'absolutism', type:'cause', q:'アメリカ独立戦争が起きた原因を一言で?', a:'イギリス本国の課税強化(印紙法・茶法など)への植民地側の反発', n:'スローガンは「代表なくして課税なし」'},
+  {id:21, era:'absolutism', type:'year',  q:'フランス革命の開始年(バスティーユ牢獄襲撃)は?', a:'1789年', n:'「火縄くすぶるバスティーユ」。人権宣言も同年'},
+  {id:22, era:'absolutism', type:'term',  q:'フランス革命中の1793年に処刑された国王は?', a:'ルイ16世', n:'ジャコバン派の恐怖政治期。王妃マリ=アントワネットも処刑'},
+  {id:23, era:'absolutism', type:'cause', q:'フランス革命が起きた原因を一言で?', a:'国家の財政危機と、第三身分だけが重税を負う旧体制(アンシャン=レジーム)への不満', n:'特権身分への課税をめぐり三部会招集→国民議会結成へ'},
+  {id:24, era:'absolutism', type:'term',  q:'1804年に国民投票を経てフランス皇帝に即位した軍人は?', a:'ナポレオン=ボナパルト', n:'同年ナポレオン法典(民法典)を制定'},
+  {id:25, era:'absolutism', type:'year',  q:'ナポレオン戦争後の国際秩序を話し合ったウィーン会議が開かれた年は?', a:'1814〜15年', n:'「会議は踊る、されど進まず」'},
+  {id:26, era:'absolutism', type:'term',  q:'ウィーン会議を主導したオーストリアの外相(のち宰相)は?', a:'メッテルニヒ', n:'正統主義と勢力均衡で革命前の秩序回復を図る'},
+  {id:27, era:'absolutism', type:'cause', q:'産業革命が世界で最初にイギリスで起きた理由を一言で?', a:'資本の蓄積・広大な海外市場(植民地)・農業革命による労働力・石炭と鉄の資源がそろっていたため', n:'論述頻出。マニュファクチュアの発達も背景'},
+  {id:28, era:'absolutism', type:'term',  q:'蒸気機関を改良して実用化し、産業革命の動力を支えた人物は?', a:'ワット', n:'ニューコメンの機関を改良(1769年)'},
+  {id:29, era:'absolutism', type:'year',  q:'名誉革命の翌年、イギリスで「権利の章典」が制定された年は?', a:'1689年', n:'議会主権にもとづく立憲王政の確立'},
+  {id:30, era:'absolutism', type:'term',  q:'『社会契約論』で人民主権を唱え、フランス革命に影響を与えた思想家は?', a:'ルソー', n:'モンテスキューは三権分立、ヴォルテールは教会批判'},
+  {id:31, era:'absolutism', type:'cause', q:'ナポレオンが大陸封鎖令(1806年)を出した目的は?', a:'イギリスを経済的に孤立させて屈服させるため', n:'逆に大陸諸国が困窮し、ロシアの違反→ロシア遠征失敗へ'},
+  {id:32, era:'absolutism', type:'year',  q:'トラファルガーの海戦とアウステルリッツの戦い(三帝会戦)が起きた年は?', a:'1805年', n:'海ではネルソンに敗れ、陸では露墺を破る'},
+
+  // ---- 帝国主義 ----
+  {id:33, era:'imperialism', type:'term',  q:'1861年に農奴解放令を出したロシア皇帝は?', a:'アレクサンドル2世', n:'クリミア戦争敗北を受けた近代化改革'},
+  {id:34, era:'imperialism', type:'year',  q:'アヘン戦争の開始年は?', a:'1840年', n:'「人はよれよれアヘン戦争」'},
+  {id:35, era:'imperialism', type:'cause', q:'アヘン戦争が起きた原因を一言で?', a:'清のアヘン取締り(林則徐による没収・廃棄)に反発したイギリスが、貿易赤字の解消と自由貿易の拡大を武力で押し通そうとしたため', n:'背景は茶の輸入超過を補う三角貿易。一橋の論述でも頻出テーマ'},
+  {id:36, era:'imperialism', type:'term',  q:'1842年にアヘン戦争を終結させ、香港島の割譲や5港開港を定めた条約は?', a:'南京条約', n:'翌年の追加条約で領事裁判権・協定関税など不平等条項'},
+  {id:37, era:'imperialism', type:'year',  q:'インド大反乱(シパーヒーの反乱)が始まった年は?', a:'1857年', n:'ムガル皇帝を擁立するがイギリスに鎮圧される'},
+  {id:38, era:'imperialism', type:'cause', q:'インド大反乱の結果、インドの統治体制はどう変わった?', a:'東インド会社が解散され、イギリス政府による直接統治となった(1877年インド帝国成立)', n:'ヴィクトリア女王がインド皇帝を兼ねる'},
+  {id:39, era:'imperialism', type:'term',  q:'「鉄血政策」を掲げてドイツ統一を進めたプロイセン首相は?', a:'ビスマルク', n:'統一後は同盟網でフランスの孤立化を図る'},
+  {id:40, era:'imperialism', type:'year',  q:'ドイツ帝国が成立した年は?', a:'1871年', n:'ヴェルサイユ宮殿でヴィルヘルム1世が皇帝に即位'},
+  {id:41, era:'imperialism', type:'cause', q:'プロイセン=フランス(普仏)戦争はドイツ統一にどんな役割を果たした?', a:'対フランス戦争に南ドイツ諸邦を巻き込み、勝利の勢いでドイツ帝国の成立を実現した', n:'ナポレオン3世を捕虜にし、アルザス・ロレーヌを獲得'},
+  {id:42, era:'imperialism', type:'term',  q:'1869年に開通し、1875年にイギリスが株式を買収したエジプトの運河は?', a:'スエズ運河', n:'買収したのはディズレーリ保守党内閣'},
+  {id:43, era:'imperialism', type:'year',  q:'日本で明治維新(新政府成立)が始まった年は?', a:'1868年', n:'アジアで例外的に近代化・工業化に成功'},
+  {id:44, era:'imperialism', type:'term',  q:'1884〜85年に列強がアフリカ分割の原則(先占権など)を確認した会議は?', a:'ベルリン会議(ベルリン=コンゴ会議)', n:'ビスマルクが主催。コンゴはベルギー王の所有に'},
+  {id:45, era:'imperialism', type:'cause', q:'19世紀末に帝国主義が本格化した経済的背景を一言で?', a:'第2次産業革命で巨大化した独占資本が、資本の輸出先と原料・市場を求めて植民地獲得競争に乗り出したため', n:'重化学工業と金融資本の形成がカギ。論述頻出'},
+  {id:46, era:'imperialism', type:'term',  q:'「滅満興漢」を掲げて太平天国の乱(1851年〜)を起こした人物は?', a:'洪秀全', n:'キリスト教的結社「拝上帝会」を組織'},
+  {id:47, era:'imperialism', type:'year',  q:'日清戦争の開始年は?', a:'1894年', n:'翌95年の下関条約で台湾・遼東半島の割譲(後に三国干渉)'},
+  {id:48, era:'imperialism', type:'cause', q:'日清戦争が起きた原因を一言で?', a:'朝鮮の支配権をめぐる日本と清の対立(甲午農民戦争への両国出兵が直接の契機)', n:'敗北した清では列強による中国分割が加速'},
+  {id:49, era:'imperialism', type:'term',  q:'1898年、清で戊戌の変法(百日維新)を主導した人物は?', a:'康有為', n:'西太后らのクーデタ(戊戌の政変)で失敗'},
+  {id:50, era:'imperialism', type:'year',  q:'「扶清滅洋」を掲げた義和団事件に対し、8カ国連合軍が出兵した年は?', a:'1900年', n:'翌年の北京議定書で清は半植民地化が決定的に'},
+  {id:51, era:'imperialism', type:'term',  q:'アメリカが1898年の米西戦争でスペインから獲得した太平洋の植民地は?', a:'フィリピン(およびグアム)', n:'カリブ海ではプエルトリコ獲得、キューバを保護国化'},
+  {id:52, era:'imperialism', type:'cause', q:'アメリカ南北戦争(1861〜65年)の原因を一言で?', a:'奴隷制の存廃と貿易政策(北部=保護貿易、南部=自由貿易)をめぐる南北の対立', n:'リンカンの当選を機に南部諸州が連邦を離脱'},
+
+  // ---- 世界大戦 ----
+  {id:53, era:'worldwars', type:'year',  q:'第一次世界大戦の開始年は?', a:'1914年', n:'「行く意志固めて第一次大戦」'},
+  {id:54, era:'worldwars', type:'cause', q:'第一次世界大戦の直接のきっかけとなった事件は?', a:'サライェヴォ事件(オーストリア帝位継承者夫妻がセルビア人青年に暗殺された)', n:'背景には三国同盟vs三国協商とバルカン問題'},
+  {id:55, era:'worldwars', type:'term',  q:'三国同盟を構成した3か国は?', a:'ドイツ・オーストリア・イタリア', n:'三国協商はイギリス・フランス・ロシア。イタリアは協商側で参戦'},
+  {id:56, era:'worldwars', type:'year',  q:'ロシア革命(二月革命・十月革命)が起きた年は?', a:'1917年', n:'同年アメリカが連合国側で参戦'},
+  {id:57, era:'worldwars', type:'cause', q:'ロシア二月革命が起きた原因を一言で?', a:'大戦の長期化による食料不足と生活苦、皇帝の専制(帝政)への不満が爆発したため', n:'ニコライ2世が退位しロマノフ朝が滅亡'},
+  {id:58, era:'worldwars', type:'term',  q:'十月革命を指導し、史上初の社会主義政権を樹立した人物は?', a:'レーニン', n:'「平和に関する布告」「土地に関する布告」を発表'},
+  {id:59, era:'worldwars', type:'year',  q:'第一次世界大戦の講和条約「ヴェルサイユ条約」が結ばれた年は?', a:'1919年', n:'同年に国際連盟の設立が決定(発足は1920年)'},
+  {id:60, era:'worldwars', type:'cause', q:'ヴェルサイユ条約が後のナチス台頭の遠因になった理由を一言で?', a:'巨額の賠償金と領土削減・軍備制限がドイツ国民の屈辱感と経済混乱を生み、体制への不満が広がったため', n:'1320億金マルクの賠償。慶應経済で狙われやすい流れ'},
+  {id:61, era:'worldwars', type:'term',  q:'世界恐慌への対策としてニューディール政策を行ったアメリカ大統領は?', a:'フランクリン=ローズヴェルト', n:'TVA(テネシー川流域開発公社)などの公共事業'},
+  {id:62, era:'worldwars', type:'year',  q:'世界恐慌の始まり(ウォール街の株価大暴落)の年は?', a:'1929年', n:'10月24日「暗黒の木曜日」'},
+  {id:63, era:'worldwars', type:'cause', q:'世界恐慌が「ブロック経済」を生んだ流れを一言で?', a:'各国が植民地・勢力圏を高関税で囲い込んで自国経済を守ろうとし、持たざる国(独・伊・日)の対外侵略を促した', n:'英のスターリング=ブロックなど。論述の定番'},
+  {id:64, era:'worldwars', type:'term',  q:'1933年にドイツ首相となり、全権委任法で独裁体制を確立した人物は?', a:'ヒトラー', n:'ナチ党。同年国際連盟を脱退'},
+  {id:65, era:'worldwars', type:'year',  q:'第二次世界大戦の開始年(ドイツのポーランド侵攻)は?', a:'1939年', n:'「戦く(いくさく)る第二次大戦」'},
+  {id:66, era:'worldwars', type:'cause', q:'第二次世界大戦開戦の直接のきっかけを一言で?', a:'独ソ不可侵条約を結んだドイツがポーランドに侵攻し、英仏がドイツに宣戦したため', n:'英仏の宥和政策(ミュンヘン会談)の失敗も背景'},
+  {id:67, era:'worldwars', type:'term',  q:'1919年、ヴェルサイユ条約への抗議から中国で起きた民族運動は?', a:'五・四運動', n:'二十一カ条要求の取り消し拒否に北京の学生が抗議'},
+  {id:68, era:'worldwars', type:'year',  q:'柳条湖事件をきっかけに満州事変が始まった年は?', a:'1931年', n:'翌32年に「満州国」建国'},
+  {id:69, era:'worldwars', type:'term',  q:'1921〜22年、海軍軍縮と太平洋・中国問題を討議した国際会議は?', a:'ワシントン会議', n:'四カ国条約・九カ国条約・海軍軍縮条約。日英同盟は解消'},
+  {id:70, era:'worldwars', type:'cause', q:'日中戦争の直接のきっかけとなった1937年の事件は?', a:'盧溝橋事件', n:'第2次国共合作が成立し中国は抗日で結束'},
+  {id:71, era:'worldwars', type:'year',  q:'太平洋戦争が始まった年(真珠湾攻撃)は?', a:'1941年', n:'同年6月に独ソ戦も開始'},
+  {id:72, era:'worldwars', type:'term',  q:'1945年2月、米英ソ首脳がドイツの戦後処理やソ連の対日参戦を協議した会談は?', a:'ヤルタ会談', n:'ローズヴェルト・チャーチル・スターリン'},
+  {id:73, era:'worldwars', type:'cause', q:'1933年に日本が国際連盟を脱退した理由を一言で?', a:'満州事変を侵略と認定したリットン報告書が総会で採択され、満州国が否認されたことに反発したため', n:'国際的孤立から日独伊枢軸の形成へ'},
+  {id:74, era:'worldwars', type:'term',  q:'インド国民会議派を指導し、非暴力・不服従運動を展開した人物は?', a:'ガンディー', n:'塩の行進(1930年)が有名'},
+
+  // ---- 戦後 ----
+  {id:75, era:'postwar', type:'year',  q:'国際連合が発足した年は?', a:'1945年', n:'安全保障理事会の5大国に拒否権'},
+  {id:76, era:'postwar', type:'term',  q:'1947年にアメリカが発表したヨーロッパ経済復興援助計画は?', a:'マーシャル=プラン', n:'トルーマン=ドクトリンとともに封じ込め政策の柱'},
+  {id:77, era:'postwar', type:'cause', q:'冷戦が始まった原因を一言で?', a:'資本主義のアメリカと社会主義のソ連という体制の対立に加え、戦後ヨーロッパでの勢力圏争いが表面化したため', n:'チャーチルの「鉄のカーテン」演説(1946年)が象徴'},
+  {id:78, era:'postwar', type:'year',  q:'中華人民共和国が成立した年は?', a:'1949年', n:'敗れた国民党は台湾へ。同年NATO成立・ドイツ分断も'},
+  {id:79, era:'postwar', type:'term',  q:'中華人民共和国の成立を宣言した人物は?', a:'毛沢東', n:'首相は周恩来'},
+  {id:80, era:'postwar', type:'year',  q:'朝鮮戦争が始まった年は?', a:'1950年', n:'1953年に板門店で休戦協定'},
+  {id:81, era:'postwar', type:'term',  q:'1955年にインドネシアで開かれ、平和十原則を採択したアジア・アフリカ諸国の会議は?', a:'アジア=アフリカ会議(バンドン会議)', n:'第三世界(非同盟諸国)の台頭を象徴'},
+  {id:82, era:'postwar', type:'cause', q:'キューバ危機(1962年)が起きた原因を一言で?', a:'ソ連がキューバに核ミサイル基地を建設していることをアメリカが発見し、海上封鎖で対抗したため', n:'核戦争の瀬戸際。以後、米ソ間にホットライン設置'},
+  {id:83, era:'postwar', type:'year',  q:'ベルリンの壁が築かれた年は?', a:'1961年', n:'東ドイツから西側への人口流出を防ぐため'},
+  {id:84, era:'postwar', type:'year',  q:'ベトナム戦争が終結した年(サイゴン陥落)は?', a:'1975年', n:'1973年のパリ和平協定で米軍は撤退済み'},
+  {id:85, era:'postwar', type:'term',  q:'1985年にソ連共産党書記長となり、ペレストロイカ(改革)を進めた人物は?', a:'ゴルバチョフ', n:'グラスノスチ(情報公開)・新思考外交も'},
+  {id:86, era:'postwar', type:'year',  q:'ベルリンの壁が崩壊した年は?', a:'1989年', n:'同年マルタ会談で冷戦終結を宣言'},
+  {id:87, era:'postwar', type:'cause', q:'ソ連が解体に至った原因を一言で?', a:'計画経済の行き詰まりに加え、ペレストロイカによる統制緩和で各共和国の独立運動が加速したため', n:'1991年、保守派クーデタ失敗を経てソ連消滅'},
+  {id:88, era:'postwar', type:'term',  q:'1993年にヨーロッパ連合(EU)を発足させた条約は?', a:'マーストリヒト条約', n:'通貨統合(ユーロ)と共通外交をめざす'},
+  {id:89, era:'postwar', type:'cause', q:'1973年の第1次石油危機が起きた原因を一言で?', a:'第4次中東戦争に際し、アラブ産油国が原油の減産・輸出制限(石油戦略)を発動したため', n:'先進国の高度成長が終わる転機。経済学部で頻出'},
+  {id:90, era:'postwar', type:'year',  q:'ソ連が解体した年は?', a:'1991年', n:'エリツィンのロシア連邦などCIS(独立国家共同体)へ'},
+  {id:91, era:'postwar', type:'term',  q:'1972年に訪中して米中接近を実現したアメリカ大統領は?', a:'ニクソン', n:'前年のキッシンジャー極秘訪中が布石。ドル=ショックも同時期'},
+  {id:92, era:'postwar', type:'cause', q:'朝鮮戦争が起きた原因を一言で?', a:'米ソの分割占領で南北に分断された朝鮮半島で、武力統一をめざす北朝鮮が韓国に侵攻したため', n:'国連軍(米軍中心)と中国人民義勇軍が介入し膠着'}
+];
+
+const TYPE_LABEL = { term:'用語', year:'年号', cause:'因果' };
+const INTERVALS = [1, 3, 7, 14]; // 「できた」を重ねるごとに伸びる日数
+const SESSION_SIZE = 10;
+const LEVELS = [
+  { min:0,   name:'見習い', icon:'📜' },
+  { min:25,  name:'兵卒',   icon:'⚔️' },
+  { min:60,  name:'騎士',   icon:'🛡️' },
+  { min:110, name:'士官',   icon:'🎖️' },
+  { min:170, name:'将軍',   icon:'🏇' },
+  { min:250, name:'元帥',   icon:'⭐' },
+  { min:350, name:'王',     icon:'👑' },
+  { min:470, name:'皇帝',   icon:'🏛️' }
+];
+
+/* ============ 保存(localStorage / 失敗してもアプリは止めない) ============ */
+const KEY = 'worldHistoryFlash_v1';
+function defaultState() {
+  return {
+    cards: {},        // id -> {step, due, seen, c(正解), w(不正解)}
+    days: {},         // 'YYYY-MM-DD' -> {a(回答数), c(正解数)}
+    total: 0,         // 累計正解数
+    lvl: 0,           // 到達済みレベルindex
+    eras: Object.keys(ERAS),
+    session: null     // 中断復帰用 {date, queue, idx, correct, requeued}
+  };
+}
+let state = defaultState();
+let storageOK = true;
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const s = JSON.parse(raw);
+      state = Object.assign(defaultState(), s);
+      if (!Array.isArray(state.eras) || state.eras.length === 0) state.eras = Object.keys(ERAS);
+    }
+  } catch (e) { state = defaultState(); }
+}
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    storageOK = true;
+  } catch (e) {
+    if (storageOK) {
+      storageOK = false;
+      // 保存できなくても学習自体は続行できる
+      console.warn('保存に失敗しました(プライベートブラウズ中は記録が残りません)', e);
+    }
+  }
+}
+
+/* ============ 日付ユーティリティ(端末のローカル日付基準) ============ */
+function pad(n) { return String(n).padStart(2, '0'); }
+function fmtDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function todayStr() { return fmtDate(new Date()); }
+function addDays(dateStr, n) {
+  const d = new Date(dateStr + 'T12:00:00');
+  d.setDate(d.getDate() + n);
+  return fmtDate(d);
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const cardById = {};
+CARDS.forEach(c => { cardById[c.id] = c; });
+
+/* ============ 集計 ============ */
+function calcStreak() {
+  const t = todayStr();
+  let d = (state.days[t] && state.days[t].a > 0) ? t : addDays(t, -1);
+  let n = 0;
+  while (state.days[d] && state.days[d].a > 0) { n++; d = addDays(d, -1); }
+  return n;
+}
+function levelIndex(total) {
+  let i = 0;
+  for (let k = 0; k < LEVELS.length; k++) if (total >= LEVELS[k].min) i = k;
+  return i;
+}
+function dueCount(eras) {
+  const t = todayStr();
+  return CARDS.filter(c => {
+    if (!eras.includes(c.era)) return false;
+    const st = state.cards[c.id];
+    return !st || !st.due || st.due <= t;
+  }).length;
+}
+function eraStats() {
+  const agg = {};
+  CARDS.forEach(c => {
+    const st = state.cards[c.id];
+    if (st && (st.c + st.w) > 0) {
+      const a = agg[c.era] || (agg[c.era] = { a: 0, c: 0 });
+      a.a += st.c + st.w;
+      a.c += st.c;
+    }
+  });
+  return agg;
+}
+
+/* ============ 画面切り替え ============ */
+const $ = id => document.getElementById(id);
+function show(name) {
+  ['home', 'quiz', 'result'].forEach(s => $(s).classList.toggle('active', s === name));
+  window.scrollTo(0, 0);
+}
+
+/* ============ ホーム描画 ============ */
+function renderHome() {
+  const t = todayStr();
+  const today = state.days[t];
+  const banner = $('todayBanner');
+  if (today && today.a > 0) {
+    banner.textContent = '✅ 今日は ' + today.a + ' 問回答済み。この調子!';
+    banner.classList.add('done');
+  } else {
+    banner.textContent = '☀️ 今日まだやってないよ!1セッション5分でOK';
+    banner.classList.remove('done');
+  }
+
+  $('streakNum').textContent = calcStreak();
+
+  const li = levelIndex(state.total);
+  state.lvl = Math.max(state.lvl, li);
+  $('levelName').textContent = LEVELS[li].name;
+  $('levelIcon').textContent = LEVELS[li].icon;
+  $('totalCorrect').textContent = '累計正解 ' + state.total;
+  const next = LEVELS[li + 1];
+  if (next) {
+    const base = LEVELS[li].min;
+    const pct = Math.min(100, Math.round((state.total - base) / (next.min - base) * 100));
+    $('lvBarFill').style.width = pct + '%';
+    $('lvNext').textContent = '次の称号「' + next.name + '」まであと ' + (next.min - state.total) + ' 問正解';
+  } else {
+    $('lvBarFill').style.width = '100%';
+    $('lvNext').textContent = '最高位「皇帝」に到達!🎉';
+  }
+
+  const mastered = CARDS.filter(c => { const s = state.cards[c.id]; return s && s.step >= 2; }).length;
+  $('stCards').textContent = mastered + '/' + CARDS.length;
+  $('stDue').textContent = dueCount(state.eras);
+  let answered = 0;
+  Object.values(state.days).forEach(d => { answered += d.a; });
+  $('stTotal').textContent = answered;
+
+  // 時代チップ
+  const chips = $('eraChips');
+  chips.innerHTML = '';
+  const allChip = document.createElement('button');
+  allChip.className = 'chip' + (state.eras.length === Object.keys(ERAS).length ? ' on' : '');
+  allChip.textContent = 'すべて';
+  allChip.onclick = () => { state.eras = Object.keys(ERAS); save(); renderHome(); };
+  chips.appendChild(allChip);
+  Object.keys(ERAS).forEach(key => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (state.eras.includes(key) ? ' on' : '');
+    b.textContent = ERAS[key];
+    b.onclick = () => {
+      if (state.eras.includes(key)) {
+        if (state.eras.length > 1) state.eras = state.eras.filter(e => e !== key);
+      } else {
+        state.eras = state.eras.concat(key);
+      }
+      save(); renderHome();
+    };
+    chips.appendChild(b);
+  });
+
+  const due = dueCount(state.eras);
+  $('dueNote').textContent = due > 0
+    ? '選択中の範囲で今日出題できるカード: ' + due + ' 枚'
+    : '今日の分は完了!先取り復習で出題します';
+
+  // 中断セッションの復帰(当日分のみ)
+  const s = state.session;
+  const resumable = s && s.date === t && s.idx < s.queue.length;
+  $('btnResume').style.display = resumable ? 'block' : 'none';
+  if (s && !resumable) { state.session = null; save(); }
+}
+
+/* ============ セッション ============ */
+let S = null; // 実行中セッション(state.sessionと同期)
+
+function buildQueue() {
+  const t = todayStr();
+  const pool = CARDS.filter(c => state.eras.includes(c.era));
+  const due = [];
+  const fresh = [];
+  const later = [];
+  pool.forEach(c => {
+    const st = state.cards[c.id];
+    if (!st || !st.seen) fresh.push(c);
+    else if (!st.due || st.due <= t) due.push(c);
+    else later.push(c);
+  });
+  due.sort((a, b) => (state.cards[a.id].due || '') < (state.cards[b.id].due || '') ? -1 : 1);
+  later.sort((a, b) => (state.cards[a.id].due || '') < (state.cards[b.id].due || '') ? -1 : 1);
+  let pick = due.concat(shuffle(fresh)).slice(0, SESSION_SIZE);
+  if (pick.length < SESSION_SIZE) pick = pick.concat(later.slice(0, SESSION_SIZE - pick.length));
+  return shuffle(pick).map(c => c.id);
+}
+
+function startSession() {
+  S = { date: todayStr(), queue: buildQueue(), idx: 0, correct: 0, answered: 0, requeued: {} };
+  if (S.queue.length === 0) return;
+  state.session = S;
+  save();
+  show('quiz');
+  renderCard();
+}
+
+function resumeSession() {
+  S = state.session;
+  if (!S || S.date !== todayStr() || S.idx >= S.queue.length) { renderHome(); return; }
+  if (typeof S.answered !== 'number') S.answered = S.idx;
+  show('quiz');
+  renderCard();
+}
+
+function renderCard() {
+  const id = S.queue[S.idx];
+  const c = cardById[id];
+  $('quizProg').textContent = (S.idx + 1) + ' / ' + S.queue.length;
+  $('quizBarFill').style.width = Math.round(S.idx / S.queue.length * 100) + '%';
+
+  const badges = $('quizBadges');
+  badges.innerHTML = '';
+  const eb = document.createElement('span');
+  eb.className = 'badge era';
+  eb.textContent = ERAS[c.era];
+  badges.appendChild(eb);
+  const tb = document.createElement('span');
+  tb.className = 'badge type-' + c.type;
+  tb.textContent = TYPE_LABEL[c.type];
+  badges.appendChild(tb);
+  if (S.requeued[id] === 2) {
+    const rb = document.createElement('span');
+    rb.className = 'badge again';
+    rb.textContent = 'もう一度!';
+    badges.appendChild(rb);
+  }
+
+  $('qText').textContent = c.q;
+  $('aBox').style.display = 'none';
+  $('phaseThink').style.display = 'block';
+  $('phaseJudge').style.display = 'none';
+}
+
+function reveal() {
+  const c = cardById[S.queue[S.idx]];
+  $('aText').textContent = c.a;
+  $('aNote').textContent = c.n || '';
+  $('aNote').style.display = c.n ? 'block' : 'none';
+  $('aBox').style.display = 'block';
+  $('phaseThink').style.display = 'none';
+  $('phaseJudge').style.display = 'block';
+}
+
+function answer(ok) {
+  const t = todayStr();
+  const id = S.queue[S.idx];
+  const st = state.cards[id] || (state.cards[id] = { step: -1, due: null, seen: 0, c: 0, w: 0 });
+  st.seen++;
+  const day = state.days[t] || (state.days[t] = { a: 0, c: 0 });
+  day.a++;
+  S.answered++;
+
+  if (ok) {
+    st.c++;
+    day.c++;
+    S.correct++;
+    state.total++;
+    if (S.requeued[id]) {
+      // このセッションで一度間違えたカードは、明日もう一度出す
+      st.step = 0;
+      st.due = addDays(t, 1);
+    } else {
+      st.step = st.step < 0 ? 0 : Math.min(st.step + 1, INTERVALS.length - 1);
+      st.due = addDays(t, INTERVALS[st.step]); // 1日→3日→7日→14日
+    }
+  } else {
+    st.w++;
+    st.step = 0;
+    st.due = addDays(t, 1); // 明日再出題
+    if (!S.requeued[id]) {
+      S.requeued[id] = 1;
+      S.queue.push(id); // 同じセッション内でもう一度出す
+    }
+  }
+  if (S.requeued[id] === 1) S.requeued[id] = 2; // 次に出たら「もう一度!」表示
+
+  S.idx++;
+  state.session = S;
+  save();
+
+  const leveledUp = checkLevelUp();
+  const next = () => (S.idx >= S.queue.length) ? endSession() : renderCard();
+  if (leveledUp) pendingAfterLevelUp = next; else next();
+}
+
+/* ============ レベルアップ演出 ============ */
+let pendingAfterLevelUp = null;
+function checkLevelUp() {
+  const li = levelIndex(state.total);
+  if (li > state.lvl) {
+    state.lvl = li;
+    save();
+    $('luIcon').textContent = LEVELS[li].icon;
+    $('luName').textContent = LEVELS[li].name;
+    const overlay = $('levelup');
+    // きらきらを散らす
+    overlay.querySelectorAll('.sparkle').forEach(el => el.remove());
+    for (let i = 0; i < 10; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'sparkle';
+      sp.textContent = ['✨', '🎉', '⭐'][i % 3];
+      sp.style.left = (5 + Math.random() * 90) + '%';
+      sp.style.animationDelay = (Math.random() * 1.2) + 's';
+      overlay.appendChild(sp);
+    }
+    overlay.classList.add('show');
+    return true;
+  }
+  return false;
+}
+$('luClose').onclick = () => {
+  $('levelup').classList.remove('show');
+  if (pendingAfterLevelUp) { const f = pendingAfterLevelUp; pendingAfterLevelUp = null; f(); }
+};
+
+/* ============ 結果画面 ============ */
+function endSession() {
+  state.session = null;
+  save();
+
+  const t = todayStr();
+  const today = state.days[t] || { a: 0, c: 0 };
+  const yest = state.days[addDays(t, -1)];
+  const accT = today.a ? Math.round(today.c / today.a * 100) : 0;
+
+  $('resultSub').textContent = 'このセッション: ' + S.answered + '問中 ' + S.correct + '問正解';
+  $('accToday').textContent = accT + '%';
+
+  const cmp = $('accCompare');
+  if (yest && yest.a > 0) {
+    const accY = Math.round(yest.c / yest.a * 100);
+    const diff = accT - accY;
+    if (diff > 0) cmp.innerHTML = '昨日(' + accY + '%)より <span class="up">▲ ' + diff + 'ポイントUP!</span>';
+    else if (diff < 0) cmp.innerHTML = '昨日(' + accY + '%)より <span class="down">▼ ' + (-diff) + 'ポイント。明日巻き返そう</span>';
+    else cmp.innerHTML = '昨日と同じ ' + accY + '%。<span class="flat">安定してる!</span>';
+  } else {
+    cmp.innerHTML = '<span class="flat">昨日の記録はなし。明日も続けて比較しよう!</span>';
+  }
+
+  const agg = eraStats();
+  const list = $('weakList');
+  list.innerHTML = '';
+  const rows = Object.keys(agg)
+    .map(k => ({ era: k, acc: agg[k].c / agg[k].a, n: agg[k].a }))
+    .sort((x, y) => x.acc - y.acc)
+    .slice(0, 3);
+  if (rows.length === 0) {
+    list.innerHTML = '<div class="weak-item">まだデータがありません</div>';
+  } else {
+    const medals = ['🥇', '🥈', '🥉'];
+    rows.forEach((r, i) => {
+      const div = document.createElement('div');
+      div.className = 'weak-item';
+      div.innerHTML = '<span>' + medals[i] + ' ' + ERAS[r.era] + '</span><span class="pct">' + Math.round(r.acc * 100) + '%</span>';
+      list.appendChild(div);
+    });
+  }
+
+  show('result');
+  renderHome(); // ストリーク等を裏で更新しておく
+}
+
+/* ============ イベント ============ */
+$('btnStart').onclick = startSession;
+$('btnResume').onclick = resumeSession;
+$('btnReveal').onclick = reveal;
+$('btnOk').onclick = () => answer(true);
+$('btnNg').onclick = () => answer(false);
+$('btnQuit').onclick = () => { save(); renderHome(); show('home'); }; // 途中経過は保存済みなので安全に中断できる
+$('btnAgain').onclick = startSession;
+$('btnHome').onclick = () => { renderHome(); show('home'); };
+
+/* ============ 起動 ============ */
+load();
+renderHome();
+</script>
+</body>
+</html>
